@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drift-In AMI — Anna Maria Island's Original Dive Bar | Est. 1925</title>
+<meta name="description" content="Live music, cold drinks, and island vibes since 1925. Two live sets daily, bingo, karaoke & more on Historic Bridge Street, Bradenton Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Josefin+Sans:wght@300;400;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --sand: #f5e6d3;
+  --sand-light: #faf3eb;
+  --ocean: #1560A8;
+  --ocean-deep: #0B1F5C;
+  --sunset: #e8734a;
+  --sunset-glow: #f4a261;
+  --coral: #e76f51;
+  --neon-pink: #ff6b9d;
+  --neon-blue: #00AEEF;
+  --neon-yellow: #ffe66d;
+  --wood-dark: #0B1F5C;
+  --wood-med: #1560A8;
+  --charcoal: #0a0f2e;
+  --cream: #fefae0;
+  --drift-navy: #0B1F5C;
+  --drift-blue: #0055A5;
+  --drift-medium: #1560A8;
+  --drift-cyan: #00AEEF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Josefin Sans', sans-serif;
+  color: #2c2c2c;
+  background: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(26, 26, 46, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.3s;
+}
+nav .nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+}
+nav .logo {
+  font-family: 'Alfa Slab One', serif;
+  font-size: 1.3rem; color: var(--drift-cyan);
+  text-decoration: none; letter-spacing: 1px;
+}
+nav .logo span { color: var(--sunset); }
+nav ul { list-style: none; display: flex; gap: 1.8rem; }
+nav ul a {
+  color: rgba(255,255,255,0.75); text-decoration: none;
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; transition: color 0.3s;
+}
+nav ul a:hover { color: var(--drift-cyan); }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(26,26,46,0.3) 0%, rgba(26,26,46,0.7) 100%),
+              url('605694195_755849674200957_6101495414827941166_n.jpg') center/cover no-repeat;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+  background: linear-gradient(transparent, var(--charcoal));
+}
+.hero-content { position: relative; z-index: 2; padding: 2rem; }
+.hero h1 {
+  font-family: 'Alfa Slab One', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: #fff;
+  text-shadow: 0 0 40px rgba(0,174,239,0.3), 0 4px 20px rgba(0,0,0,0.5);
+  line-height: 1.1; margin-bottom: 0.5rem;
+}
+.hero .est {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--drift-cyan);
+  letter-spacing: 3px; margin-bottom: 1.5rem;
+  display: block;
+}
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255,255,255,0.85);
+  max-width: 600px; margin: 0 auto 2rem;
+  font-weight: 300; line-height: 1.6;
+}
+.hero-cta {
+  display: inline-block;
+  padding: 0.9rem 2.5rem;
+  background: var(--drift-blue);
+  color: #fff; font-weight: 700;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 25px rgba(0,85,165,0.4);
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 35px rgba(0,85,165,0.5);
+}
+
+/* SECTIONS */
+section { padding: 5rem 1.5rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-label {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem; color: var(--sunset);
+  letter-spacing: 2px; margin-bottom: 0.3rem;
+}
+.section-title {
+  font-family: 'Alfa Slab One', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+.section-subtitle {
+  font-size: 1.05rem; font-weight: 300;
+  opacity: 0.7; max-width: 600px; line-height: 1.6;
+  margin-bottom: 2.5rem;
+}
+
+/* EVENTS */
+.events {
+  background: linear-gradient(180deg, var(--charcoal) 0%, #16213e 100%);
+  color: #fff;
+}
+.events .section-title { color: #fff; }
+.events .section-subtitle { color: rgba(255,255,255,0.6); }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+.event-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sunset);
+  box-shadow: 0 12px 40px rgba(232,115,74,0.15);
+}
+.event-card.tonight {
+  border-color: var(--neon-pink);
+  background: rgba(255,107,157,0.08);
+}
+.event-card.tonight::before {
+  content: 'TONIGHT';
+  position: absolute; top: 12px; right: 12px;
+  background: var(--neon-pink);
+  color: #fff; font-size: 0.65rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  letter-spacing: 1.5px;
+}
+.event-day {
+  font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--drift-cyan); margin-bottom: 0.8rem;
+}
+.event-item { margin-bottom: 1rem; }
+.event-item:last-child { margin-bottom: 0; }
+.event-name {
+  font-size: 1.1rem; font-weight: 600; color: #fff;
+  margin-bottom: 0.15rem;
+}
+.event-time {
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  font-weight: 300;
+}
+.event-type {
+  display: inline-block;
+  font-size: 0.65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 10px;
+  margin-top: 0.3rem;
+}
+.event-type.music { background: rgba(78,205,196,0.2); color: var(--neon-blue); }
+.event-type.fun { background: rgba(255,230,109,0.15); color: var(--drift-cyan); }
+.event-type.party { background: rgba(255,107,157,0.2); color: var(--neon-pink); }
+
+.events-footer {
+  text-align: center; margin-top: 2.5rem;
+}
+.events-footer a {
+  color: var(--neon-blue); text-decoration: none;
+  font-weight: 600; font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.events-footer a:hover { border-color: var(--neon-blue); }
+
+/* STORY */
+.story { background: var(--sand-light); }
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: center;
+}
+.story-image {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  aspect-ratio: 4/5;
+}
+.story-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.story-image:hover img { transform: scale(1.05); }
+.story-text h3 {
+  font-family: 'Alfa Slab One', serif;
+  font-size: 1.6rem; color: var(--ocean-deep);
+  margin-bottom: 1rem;
+}
+.story-text p {
+  font-size: 1rem; line-height: 1.8;
+  color: #555; margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.story-text .highlight {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--sunset);
+  line-height: 1.4;
+}
+
+/* MUSIC */
+.music {
+  background: linear-gradient(135deg, var(--wood-dark) 0%, #1a1a2e 100%);
+  color: #fff; position: relative; overflow: hidden;
+}
+.music::before {
+  content: '♪';
+  position: absolute; top: -50px; right: 50px;
+  font-size: 300px; opacity: 0.03; color: #fff;
+}
+.music .section-title { color: #fff; }
+.music .section-subtitle { color: rgba(255,255,255,0.5); }
+
+.schedule-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.schedule-set {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.schedule-set h3 {
+  font-family: 'Alfa Slab One', serif;
+  font-size: 1.2rem; color: var(--drift-cyan);
+  margin-bottom: 0.3rem;
+}
+.schedule-set .set-time {
+  font-size: 0.9rem; color: rgba(255,255,255,0.5);
+  margin-bottom: 1.5rem; font-weight: 300;
+}
+.schedule-set p {
+  font-size: 0.95rem; line-height: 1.7;
+  color: rgba(255,255,255,0.75); font-weight: 300;
+}
+.daily-lineup {
+  margin-top: 3rem;
+  text-align: center;
+}
+.daily-lineup h3 {
+  font-family: 'Alfa Slab One', serif;
+  font-size: 1.3rem; color: #fff;
+  margin-bottom: 1.5rem;
+}
+.timeline {
+  display: flex; justify-content: center;
+  flex-wrap: wrap; gap: 0.8rem;
+}
+.timeline-item {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 0.8rem 1.3rem;
+  text-align: center;
+  min-width: 140px;
+}
+.timeline-item .time {
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--neon-blue); letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.timeline-item .activity {
+  font-size: 0.9rem; color: #fff;
+  margin-top: 0.3rem; font-weight: 400;
+}
+
+/* GALLERY */
+.gallery { background: var(--charcoal); color: #fff; }
+.gallery .section-title { color: #fff; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.8rem;
+}
+.gallery-item {
+  border-radius: 12px; overflow: hidden;
+  aspect-ratio: 1;
+  position: relative;
+}
+.gallery-item.wide {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(transparent 60%, rgba(0,0,0,0.4));
+  pointer-events: none;
+}
+
+/* VISIT */
+.visit {
+  background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--charcoal) 100%);
+  color: #fff;
+}
+.visit .section-title { color: #fff; }
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+.visit-info h3 {
+  font-family: 'Alfa Slab One', serif;
+  font-size: 1.1rem; color: var(--drift-cyan);
+  margin-bottom: 0.8rem; margin-top: 1.5rem;
+}
+.visit-info h3:first-child { margin-top: 0; }
+.visit-info p {
+  font-size: 0.95rem; line-height: 1.7;
+  color: rgba(255,255,255,0.7); font-weight: 300;
+}
+.visit-info a {
+  color: var(--neon-blue); text-decoration: none;
+}
+.hours-list {
+  list-style: none;
+}
+.hours-list li {
+  display: flex; justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.9rem; color: rgba(255,255,255,0.75);
+}
+.hours-list li span:first-child { font-weight: 600; color: #fff; }
+.map-placeholder {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  min-height: 350px;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-placeholder iframe {
+  width: 100%; height: 100%; min-height: 350px;
+  border: 0; border-radius: 16px;
+  filter: saturate(0.6) brightness(0.8);
+}
+.gift-banner {
+  margin-top: 2rem;
+  background: rgba(255,230,109,0.1);
+  border: 1px solid rgba(255,230,109,0.25);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.gift-banner .icon { font-size: 2rem; }
+.gift-banner p {
+  font-size: 0.95rem; color: rgba(255,255,255,0.85);
+}
+.gift-banner strong { color: var(--drift-cyan); }
+
+/* FOOTER */
+footer {
+  background: var(--charcoal);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+footer .social {
+  display: flex; justify-content: center; gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+footer .social a {
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: color 0.3s;
+}
+footer .social a:hover { color: var(--drift-cyan); }
+footer p {
+  color: rgba(255,255,255,0.25);
+  font-size: 0.8rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav ul { display: none; }
+  .story-grid { grid-template-columns: 1fr; }
+  .story-image { max-height: 400px; }
+  .schedule-grid { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item.wide { grid-column: span 2; }
+  .events-grid { grid-template-columns: 1fr; }
+  section { padding: 3.5rem 1.2rem; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+.fade-in.d1 { animation-delay: 0.1s; }
+.fade-in.d2 { animation-delay: 0.2s; }
+.fade-in.d3 { animation-delay: 0.3s; }
+.fade-in.d4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo"><img src="logo.png" alt="Drift-In AMI" style="height:40px;vertical-align:middle;"></a>
+    <ul>
+      <li><a href="#events">What's Happening</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#music">Live Music</a></li>
+      <li><a href="#gallery">The Vibe</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="est fade-in">Est. 1925 · Bradenton Beach, Florida</span>
+    <h1 class="fade-in d1">DRIFT-IN AMI</h1>
+    <p class="fade-in d2">Anna Maria Island's original dive bar. Cold drinks, live music twice daily, and a hundred years of stories on Historic Bridge Street.</p>
+    <a href="#events" class="hero-cta fade-in d3">See What's Happening →</a>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="section-inner">
+    <span class="section-label">Always Something Going On</span>
+    <h2 class="section-title">This Week at The Drift</h2>
+    <p class="section-subtitle">Two live sets every day, plus bingo, trivia, karaoke, and more. There's never a dull night.</p>
+
+    <div class="events-grid">
+      <div class="event-card tonight">
+        <div class="event-day">Wednesday · Tonight</div>
+        <div class="event-item">
+          <div class="event-name">Jimmy's Island Band</div>
+          <div class="event-time">9:00 PM – 1:00 AM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-day">Thursday</div>
+        <div class="event-item">
+          <div class="event-name">Sunset Acoustic — Sarah Mills</div>
+          <div class="event-time">11:00 AM – 2:00 PM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">Bar Bingo</div>
+          <div class="event-time">2:00 PM – 5:00 PM</div>
+          <span class="event-type fun">🎯 Games</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">The Saltwater Cowboys</div>
+          <div class="event-time">9:00 PM – 1:00 AM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-day">Friday</div>
+        <div class="event-item">
+          <div class="event-name">Beach Brunch Acoustic</div>
+          <div class="event-time">11:00 AM – 2:00 PM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">Karaoke Night</div>
+          <div class="event-time">9:00 PM – 1:00 AM</div>
+          <span class="event-type party">🎤 Karaoke</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-day">Saturday</div>
+        <div class="event-item">
+          <div class="event-name">Brunch & Blues — Ray Tatum</div>
+          <div class="event-time">11:00 AM – 2:00 PM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">Card Games</div>
+          <div class="event-time">5:30 PM – 8:00 PM</div>
+          <span class="event-type fun">🃏 Games</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">The Driftwood Band</div>
+          <div class="event-time">9:00 PM – 1:00 AM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-day">Sunday</div>
+        <div class="event-item">
+          <div class="event-name">Island Sunday Session</div>
+          <div class="event-time">11:00 AM – 2:00 PM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">DJ Beach Party</div>
+          <div class="event-time">9:00 PM – 1:00 AM</div>
+          <span class="event-type party">🎧 DJ</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-day">Monday</div>
+        <div class="event-item">
+          <div class="event-name">Open Mic Afternoon</div>
+          <div class="event-time">11:00 AM – 2:00 PM</div>
+          <span class="event-type music">🎸 Live Music</span>
+        </div>
+        <div class="event-item">
+          <div class="event-name">Trivia Night</div>
+          <div class="event-time">7:00 PM – 9:00 PM</div>
+          <span class="event-type fun">🧠 Trivia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="events-footer">
+      <a href="#">See Full Calendar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="section-inner">
+    <div class="story-grid">
+      <div class="story-image">
+        <img src="624569704_18083353153958482_4839054132992960897_n.jpg" alt="Inside the Drift-In AMI bar">
+      </div>
+      <div class="story-text">
+        <span class="section-label">Since 1925</span>
+        <h2 class="section-title">A Legend on Bridge Street</h2>
+        <p>Some bars are built. The Drift-In was <em>born</em> — a hundred years ago on the stretch of Historic Bridge Street that's become the soul of Bradenton Beach.</p>
+        <p class="highlight">"The Legend Himself, the Sultan of Swat, George Herman Babe Ruth once owned The Drift."</p>
+        <p>Through hurricanes, through decades, through owners who became characters in the story themselves — from Jose Cuervo and Mrs. Angie to Derek and Helena Williams, who took the reins in December 2022 — The Drift has outlasted everything the Gulf has thrown at it.</p>
+        <h3>Built Different. Built to Last.</h3>
+        <p>This isn't a theme bar pretending to have history. The scuff marks are real. The stories are real. When a storm rolls through and the island rebuilds, The Drift is always the first place people come back to. That says something.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music" id="music">
+  <div class="section-inner">
+    <span class="section-label">Every Single Day</span>
+    <h2 class="section-title">Live Music, Twice Daily</h2>
+    <p class="section-subtitle">Most places do a weekend band. We do two sets a day, seven days a week. Because that's what The Drift does.</p>
+
+    <div class="schedule-grid">
+      <div class="schedule-set">
+        <h3>☀️ Afternoon Set</h3>
+        <p class="set-time">11:00 AM – 2:00 PM</p>
+        <p>Kick your shoes off, grab a cold one, and catch acoustic sets, island blues, and singer-songwriters while the Gulf breeze rolls through. The best lunch soundtrack on the island.</p>
+      </div>
+      <div class="schedule-set">
+        <h3>🌙 Night Set</h3>
+        <p class="set-time">9:00 PM – 1:00 AM</p>
+        <p>This is when The Drift comes alive. Full bands, rock, reggae, country, whatever the night calls for. The kind of shows that turn first-timers into regulars.</p>
+      </div>
+    </div>
+
+    <div class="daily-lineup">
+      <h3>A Typical Day at The Drift</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="time">7 – 11 AM</div>
+          <div class="activity">☀️ Happy Hour</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">11 AM – 2 PM</div>
+          <div class="activity">🎸 Live Music</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">2 – 5 PM</div>
+          <div class="activity">🎯 Bingo</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">4 – 7 PM</div>
+          <div class="activity">🍹 Happy Hour</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">5:30 – 8 PM</div>
+          <div class="activity">🃏 Card Games</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time">9 PM – 1 AM</div>
+          <div class="activity">🎸 Live Music</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <span class="section-label">Come As You Are</span>
+    <h2 class="section-title" style="margin-bottom: 2rem;">The Vibe</h2>
+
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1000&q=80" alt="Live music performance at outdoor venue">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Beautiful beach sunset">
+      </div>
+      <div class="gallery-item">
+        <img src="606825540_755599910892600_4839720150720374702_n.jpg" alt="The Drift-In tiki bar by day">
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1000&q=80" alt="Crowd enjoying live entertainment">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="section-inner">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">Visit The Drift</h2>
+
+    <div class="visit-grid">
+      <div class="visit-info">
+        <h3>📍 Location</h3>
+        <p>120 Bridge Street<br>Bradenton Beach, FL 34217<br>On Historic Bridge Street, Anna Maria Island</p>
+
+        <h3>🕐 Daily Schedule</h3>
+        <ul class="hours-list">
+          <li><span>Morning Happy Hour</span><span>7:00 AM – 11:00 AM</span></li>
+          <li><span>Live Music (Afternoon)</span><span>11:00 AM – 2:00 PM</span></li>
+          <li><span>Bingo</span><span>2:00 PM – 5:00 PM</span></li>
+          <li><span>Afternoon Happy Hour</span><span>4:00 PM – 7:00 PM</span></li>
+          <li><span>Card Games</span><span>5:30 PM – 8:00 PM</span></li>
+          <li><span>Live Music (Night)</span><span>9:00 PM – 1:00 AM</span></li>
+        </ul>
+
+        <h3>📱 Connect</h3>
+        <p>
+          <a href="https://facebook.com/DriftInAMI">Facebook</a> ·
+          <a href="https://instagram.com/driftinami">Instagram</a>
+        </p>
+
+        <div class="gift-banner">
+          <span class="icon">🎁</span>
+          <p><strong>Gift Certificates Available</strong><br>The perfect gift for anyone who loves the island. Ask your bartender or order at the bar.</p>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3538.5!2d-82.6945!3d27.4665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c3401a55555555%3A0x0!2sBradenton+Beach%2C+FL!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="social">
+    <a href="https://facebook.com/DriftInAMI">Facebook</a>
+    <a href="https://instagram.com/driftinami">Instagram</a>
+  </div>
+  <p>© 2025 Drift-In AMI · 120 Bridge Street, Bradenton Beach, FL 34217</p>
+</footer>
+
+<!-- SCROLL ANIMATIONS -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.event-card, .schedule-set, .gallery-item, .timeline-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>
